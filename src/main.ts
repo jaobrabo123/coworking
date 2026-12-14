@@ -15,14 +15,16 @@ async function bootstrap() {
     app.useSecurityHeaders();
     app.enableShutdownHooks();
 
-    const openAPIConfig = new DocumentBuilder()
-        .setTitle("Coworking")
-        .setVersion("1.0")
-        .addBearerAuth({ type: "http" }, "accessToken")
-        .addSecurityRequirements("accessToken")
-        .build();
-    const document = SwaggerModule.createDocument(app, openAPIConfig);
-    SwaggerModule.setup("api-docs", app, document);
+    if (config.nodeEnv === "development") {
+        const openAPIConfig = new DocumentBuilder()
+            .setTitle("Coworking")
+            .setVersion("1.0")
+            .addBearerAuth({ type: "http" }, "accessToken")
+            .addSecurityRequirements("accessToken")
+            .build();
+        const document = SwaggerModule.createDocument(app, openAPIConfig);
+        SwaggerModule.setup("api-docs", app, document);
+    }
 
     await app.listen(process.env.PORT ?? 3000);
 }

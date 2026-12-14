@@ -79,7 +79,7 @@ export class RoomService {
             };
         }
         if (capacity) where.capacity = { gte: capacity };
-        if (name) where.name = { contains: normalizeString(name), ignoreCase: true };
+        if (name) where.normalizedName = { contains: normalizeString(name), ignoreCase: true };
 
         const { items, hasNextPage, endCursor, totalCount } = await this.roomRepository
             .createQueryBuilder()

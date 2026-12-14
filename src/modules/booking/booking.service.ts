@@ -171,10 +171,14 @@ export class BookingService {
             throw new BadRequestException("You can only cancel at least 2 hours in advance");
         }
 
-        await this.bookingRepository.update(
-            { id, status: { in: [BookingStatus.PENDING, BookingStatus.CONFIRMED] } },
-            { status: BookingStatus.CANCELLED },
+        const updated = await this.bookingRepository.updateManyByIdAndStatusIn(
+            id,
+            [BookingStatus.PENDING, BookingStatus.CONFIRMED],
+            {
+                status: BookingStatus.CANCELLED,
+            },
         );
+        if (updated === 0) throw new ConflictException("Booking already cancelled");
     }
 
     async confirm(id: string): Promise<void> {
@@ -184,6 +188,9 @@ export class BookingService {
         if (booking.status !== BookingStatus.PENDING)
             throw new BadRequestException("Only a pending booking can be marked as confirmed");
 
-        await this.bookingRepository.update({ id, status: BookingStatus.PENDING }, { status: BookingStatus.CONFIRMED });
+        const updated = await this.bookingRepository.updateManyByIdAndStatusIn(id, [BookingStatus.PENDING], {
+            status: BookingStatus.CONFIRMED,
+        });
+        if (updated === 0) throw new ConflictException("Booking already confirmed");
     }
 }

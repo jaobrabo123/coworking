@@ -19,10 +19,11 @@ import { VSRepoExceptionFilter } from "./common/filters/vsrepo-exception.filter.
 import { UnknownExceptionFilter } from "./common/filters/unknown-exception.filter.js";
 import { HttpExceptionFilter } from "./common/filters/http-exception.filter.js";
 import { ReportsModule } from "./modules/reports/reports.module.js";
+import envSchema from "./config/env.schema.js";
 
 @Module({
     imports: [
-        ConfigModule.forRoot({ isGlobal: true, load: [appConfig] }),
+        ConfigModule.forRoot({ isGlobal: true, load: [appConfig], validationSchema: envSchema }),
         UserModule,
         RoomModule,
         AmenityModule,
