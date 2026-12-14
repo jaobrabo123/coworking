@@ -5,7 +5,7 @@ export default z
         NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
         PORT: z.coerce.number().default(3000),
         DATABASE_URL: z.string(),
-        TEST_DATABASE_URL: z.string(),
+        TEST_DATABASE_URL: z.string().optional(),
         JWT_SECRET: z.string(),
         SESSION_ABSOLUTE_TTL: z.string().default("30d"),
         SESSION_IDLE_TTL: z.string().default("7d"),

@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { OccupancyRawResult } from "../interfaces/occupancy-raw-result.interface.js";
-import { OccupancyResultDto } from "../dto/occuppancy-result.dto.js";
+import { OccupancyResultDto } from "../dto/occupancy-result.dto.js";
 
 @Injectable()
 export class ReportsMapper {

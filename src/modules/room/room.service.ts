@@ -58,10 +58,6 @@ export class RoomService {
         cursor,
         name,
     }: SearchRoomQueryDto): Promise<RoomQueryResultDto> {
-        if (availableFrom && availableTo && availableFrom.getTime() > availableTo.getTime()) {
-            throw new BadRequestException("'availableFrom' must be earlier than 'availableTo'");
-        }
-
         const where: VSRepoWhere<Room> = {};
 
         if (amenities?.length) {
@@ -69,7 +65,14 @@ export class RoomService {
             where.AND = where.AND ? toArray(where.AND) : [];
             where.AND.push(...amenities.map(a => ({ amenities: { _some: { id: a } } })));
         }
-        if (availableFrom && availableTo) {
+        if (availableFrom || availableTo) {
+            if (!availableFrom || !availableTo) {
+                throw new BadRequestException("availableFrom and availableTo must be provided together");
+            }
+            if (availableFrom.getTime() >= availableTo.getTime()) {
+                throw new BadRequestException("'availableFrom' must be earlier than 'availableTo'");
+            }
+
             where.bookings = {
                 _none: {
                     status: { in: [BookingStatus.CONFIRMED, BookingStatus.PENDING] },

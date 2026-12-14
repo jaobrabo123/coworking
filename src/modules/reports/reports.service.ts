@@ -2,7 +2,7 @@ import { BadRequestException, Injectable } from "@nestjs/common";
 import { RoomRepository } from "../room/room.repository.js";
 import { OccupancyQueryDto } from "./dto/occupancy-query.dto.js";
 import { VSql } from "vsrepo";
-import { OccupancyResultDto } from "./dto/occuppancy-result.dto.js";
+import { OccupancyResultDto } from "./dto/occupancy-result.dto.js";
 import { OccupancyRawResult } from "./interfaces/occupancy-raw-result.interface.js";
 import { ReportsMapper } from "./mappers/reports.mapper.js";
 
@@ -14,7 +14,7 @@ export class ReportsService {
     ) {}
 
     async getOccupancy({ from, to }: OccupancyQueryDto): Promise<OccupancyResultDto[]> {
-        if (from.getTime() > to.getTime()) {
+        if (from.getTime() >= to.getTime()) {
             throw new BadRequestException("'from' must be earlier than 'to'");
         }
 

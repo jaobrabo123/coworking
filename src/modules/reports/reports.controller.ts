@@ -3,7 +3,7 @@ import { ReportsService } from "./reports.service.js";
 import { Can } from "@nestjs/authorization";
 import { ReportsPolicy } from "./reports.policy.js";
 import { OccupancyQueryDto } from "./dto/occupancy-query.dto.js";
-import { OccupancyResultDto } from "./dto/occuppancy-result.dto.js";
+import { OccupancyResultDto } from "./dto/occupancy-result.dto.js";
 
 @Controller("reports")
 export class ReportsController {

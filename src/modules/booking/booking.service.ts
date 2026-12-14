@@ -178,7 +178,7 @@ export class BookingService {
                 status: BookingStatus.CANCELLED,
             },
         );
-        if (updated === 0) throw new ConflictException("Booking already cancelled");
+        if (updated === 0) throw new ConflictException("Booking status changed");
     }
 
     async confirm(id: string): Promise<void> {
@@ -191,6 +191,6 @@ export class BookingService {
         const updated = await this.bookingRepository.updateManyByIdAndStatusIn(id, [BookingStatus.PENDING], {
             status: BookingStatus.CONFIRMED,
         });
-        if (updated === 0) throw new ConflictException("Booking already confirmed");
+        if (updated === 0) throw new ConflictException("Booking status changed");
     }
 }

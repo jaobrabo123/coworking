@@ -2,7 +2,7 @@ import { Duration } from "@nestjs/authentication";
 import { registerAs } from "@nestjs/config";
 
 export default registerAs("app", () => ({
-    nodeEnv: process.env.NODE_ENV?.toLowerCase() || "development",
+    nodeEnv: process.env.NODE_ENV || "development",
     appUrl: process.env.APP_URL!,
     frontendUrl: process.env.FRONTEND_URL!,
     webOrigins: process.env.WEB_ORIGINS?.split(",") || [],
