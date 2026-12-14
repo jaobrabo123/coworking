@@ -165,8 +165,7 @@ export class BookingService {
         if (booking.status !== BookingStatus.PENDING && booking.status !== BookingStatus.CONFIRMED)
             throw new BadRequestException("Only a pending or confirmed booking can be marked as cancelled");
 
-        const twoHoursLater = new Date();
-        twoHoursLater.setHours(twoHoursLater.getHours() + 2);
+        const twoHoursLater = new Date(Date.now() + 2 * 60 * 60 * 1000);
 
         if (booking.startsAt <= twoHoursLater) {
             throw new BadRequestException("You can only cancel at least 2 hours in advance");

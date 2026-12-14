@@ -28,6 +28,6 @@ export class Room extends GenericEntity {
     @ManyToMany(() => Amenity, undefined, { pivotTable: "amenity_rooms" })
     amenities = new Collection<Amenity>(this);
 
-    @OneToMany(() => Booking, "room", { orphanRemoval: true })
+    @OneToMany(() => Booking, "room")
     bookings = new Collection<Booking>(this);
 }

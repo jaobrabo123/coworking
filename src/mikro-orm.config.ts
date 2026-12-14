@@ -48,5 +48,5 @@ export default defineConfig({
         pathTs: "./src/migrations",
     },
     allowGlobalContext: isTestMode,
-    debug: true,
+    debug: false,
 });
