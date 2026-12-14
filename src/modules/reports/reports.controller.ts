@@ -1,7 +1,7 @@
 import { Controller, Get, Query } from "@nestjs/common";
 import { ReportsService } from "./reports.service.js";
 import { Can } from "@nestjs/authorization";
-import { ReportsPolicy } from "./reports,policy.js";
+import { ReportsPolicy } from "./reports.policy.js";
 import { OccupancyQueryDto } from "./dto/occupancy-query.dto.js";
 import { OccupancyResultDto } from "./dto/ocuppancy-result.dto.js";
 
